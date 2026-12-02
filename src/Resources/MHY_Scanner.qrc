@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="MHY_Scanner">
+    </qresource>
+    <qresource prefix="/theme">
+        <file alias="check.svg">check.svg</file>
+    </qresource>
+</RCC>
