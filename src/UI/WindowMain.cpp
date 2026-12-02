@@ -195,7 +195,6 @@ WindowMain::WindowMain(QWidget* parent) :
     setupUI();
     connectSignals();
     QThreadPool::globalInstance()->setMaxThreadCount(QThread::idealThreadCount());
-    o.start();
     configinitload.start();
 }
 
@@ -1835,23 +1834,6 @@ void WindowMain::copyEntireRow(int row)
     QApplication::clipboard()->setText(QString::fromStdString("stoken=" + stoken + "; stuid=" + stuid + "; mid=" + mid));
 }
 
-void OnlineUpdate::run()
-{
-    try
-    {
-        auto str = getOAString();
-        APPLOG_INFO("OnlineUpdate done, len=" + std::to_string(str.size()));
-    }
-    catch (const std::exception& e)
-    {
-        APPLOG_ERROR(std::string("OnlineUpdate exception: ") + e.what());
-    }
-    catch (...)
-    {
-        APPLOG_ERROR("OnlineUpdate unknown exception");
-    }
-}
-OnlineUpdate::~OnlineUpdate() { wait(); }
 void configInitLoad::run()
 {
     try { Q_EMIT userinfoTrue(); }

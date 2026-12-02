@@ -220,8 +220,6 @@ static long ExceptionFilter(_EXCEPTION_POINTERS* ExceptionInfo)
         // 非递归 std::mutex 是未定义行为，Windows 上就是永久阻塞 —— dmp 和
         // 弹框都不会发生，用户看到的是「点一下直接没了」。以前「有时有框、
         // 有时直接消失」两种表现，差异就在这把锁抢没抢到。
-        // MarkCrash 保留：它只碰自己的文件、不进 LogMutex，下次启动还能把
-        // 崩溃现场并进用户发来的反馈里。
     }
 
     HANDLE hFile{ CreateFileW(szFileName, GENERIC_WRITE, FILE_SHARE_WRITE, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL) };

@@ -298,7 +298,7 @@ inline QString FieldLabel()
     return QStringLiteral("QLabel{ font-size:12px; color:%1; }").arg(Hex(TextMuted));
 }
 
-// 公告条：暖米底 + 沙金描边
+// 提示条：暖米底 + 沙金描边
 inline QString NoticeBar()
 {
     return QStringLiteral(

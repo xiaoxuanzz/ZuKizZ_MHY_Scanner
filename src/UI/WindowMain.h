@@ -21,15 +21,6 @@
 #include "WindowLogin.h"
 #include "WindowAbout.h"
 
-class OnlineUpdate :
-    public QThread
-{
-public:
-    OnlineUpdate() = default;
-    void run();
-    ~OnlineUpdate();
-};
-
 class configInitLoad :
     public QThread
 {
@@ -101,7 +92,6 @@ private:
     /// 判重与覆盖更新都走它，避免「判重说已存在，却又不知道是哪一行」。
     int findAccountRow(const std::string& uid) const;
     bool GetStreamLink(LivePlatform platform, const std::string& roomid, std::string& url, std::map<std::string, std::string>& heards);
-    OnlineUpdate o;
     configInitLoad configinitload;
     void SetWindowToFront() const;
     WindowLogin* windowLogin{};

@@ -75,7 +75,7 @@ endif()
 
 find_package(cpr CONFIG REQUIRED)
 if(NOT IS_ANDROID)
-	# 日志回传走 SMTP，需要 libcurl-smtp 支持（vcpkg 的 curl 端口默认开启）
+	# cpr 之下是 libcurl；这里显式 find_package 以保证链接到同一个 curl 目标
 	find_package(CURL CONFIG REQUIRED)
 endif()
 
